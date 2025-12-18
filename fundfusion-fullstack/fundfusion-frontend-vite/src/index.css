@@ -1,0 +1,16 @@
+body {
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 40%, #fff 100%);
+  min-height: 100vh;
+}
+
+.container-app {
+  padding-top: 24px;
+  margin-top: 16px;
+}
+
+.card-title {
+  font-weight: 700;
+}
+
+/* Admin styles */
+.admin-list .btn { margin-right: 6px; }
