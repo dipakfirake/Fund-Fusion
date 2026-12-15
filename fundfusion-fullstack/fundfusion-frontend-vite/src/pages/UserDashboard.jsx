@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Button, Alert, Spinner, Badge } from 'react-bootstrap';
-import axios from 'axios';
+import investmentService from '../services/investmentService.js';
 import './Dashboard.css';
 import PageBackButton from '../components/PageBackButton.jsx';
 
@@ -16,9 +16,7 @@ const UserDashboard = () => {
 
   const fetchDashboard = async () => {
     try {
-      const response = await axios.get('http://localhost:8081/api/investments/dashboard', {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
+      const response = await investmentService.getUserDashboard(token);
       setDashboard(response.data);
       setError('');
     } catch (err) {

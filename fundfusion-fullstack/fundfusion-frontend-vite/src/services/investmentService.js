@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE = 'http://localhost:8081/api/investments';
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8081') + '/api/investments';
 
 const investmentService = {
   getUserDashboard: (token) => {
