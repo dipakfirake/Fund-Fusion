@@ -50,17 +50,26 @@ public class DataInitializer implements ApplicationRunner {
             if(u.getRoles().contains(userRole)) { u.getRoles().remove(userRole); changed = true; }
             if(changed) userRepository.save(u);
         }, () -> {
-            // create a default admin if none exists at all
-            if(userRepository.count() == 0){
-                User admin = User.builder()
-                        .email(adminEmail)
-                        .name("Administrator")
-                        .password(passwordEncoder.encode("Admin@123"))
-                        .build();
-                admin.getRoles().add(adminRole);
-                userRepository.save(admin);
-            }
+            User admin = User.builder()
+                    .email(adminEmail)
+                    .name("Rajesh Kulkarni")
+                    .password(passwordEncoder.encode("Admin@123"))
+                    .build();
+            admin.getRoles().add(adminRole);
+            userRepository.save(admin);
         });
+
+        // ensure there is a seeded demo user account
+        String demoUserEmail = "aarav.deshmukh@fundfusion.com";
+        if (userRepository.findByEmail(demoUserEmail).isEmpty()) {
+            User demoUser = User.builder()
+                    .email(demoUserEmail)
+                    .name("Aarav Deshmukh")
+                    .password(passwordEncoder.encode("User@123"))
+                    .build();
+            demoUser.getRoles().add(userRole);
+            userRepository.save(demoUser);
+        }
 
         // Create investment plans if they don't exist
         if(investmentPlanRepository.count() == 0) {

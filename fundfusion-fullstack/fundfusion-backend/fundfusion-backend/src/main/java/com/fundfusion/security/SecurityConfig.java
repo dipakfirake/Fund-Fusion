@@ -63,8 +63,14 @@ public class SecurityConfig {
     @Bean
     public org.springframework.web.cors.CorsConfigurationSource corsConfigurationSource() {
         org.springframework.web.cors.CorsConfiguration configuration = new org.springframework.web.cors.CorsConfiguration();
-        // allow common local frontend origin and allow credentials/headers used by JWT
-        configuration.addAllowedOrigin(System.getenv().getOrDefault("FRONTEND_ORIGIN", "http://localhost:3000"));
+        // Support comma-separated FRONTEND_ORIGIN values (e.g. localhost + Vercel URL)
+        String originsEnv = System.getenv().getOrDefault("FRONTEND_ORIGIN", "http://localhost:3000");
+        for (String origin : originsEnv.split(",")) {
+            String trimmed = origin.trim();
+            if (!trimmed.isEmpty()) {
+                configuration.addAllowedOriginPattern(trimmed);
+            }
+        }
         configuration.addAllowedHeader("*");
         configuration.addAllowedMethod("*");
         configuration.setAllowCredentials(true);

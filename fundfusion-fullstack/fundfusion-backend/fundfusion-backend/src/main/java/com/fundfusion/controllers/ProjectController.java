@@ -15,7 +15,6 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/projects")
-@CrossOrigin(origins = "http://localhost:3000")
 public class ProjectController {
     private final ProjectService service;
     private final UserRepository userRepository;

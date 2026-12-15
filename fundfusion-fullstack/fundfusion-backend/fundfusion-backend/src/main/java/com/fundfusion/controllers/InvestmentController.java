@@ -15,7 +15,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/investments")
-@CrossOrigin(origins = "http://localhost:3000")
 public class InvestmentController {
 
     private final InvestmentService investmentService;
