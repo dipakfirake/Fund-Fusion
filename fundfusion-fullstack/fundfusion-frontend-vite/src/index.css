@@ -30,6 +30,16 @@ body {
   color: var(--ff-ink) !important;
 }
 
+.navbar .nav-link,
+.navbar .navbar-text {
+  color: #334155 !important;
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+  color: var(--ff-primary) !important;
+}
+
 .container-app {
   padding-top: 24px;
   margin-top: 8px;
